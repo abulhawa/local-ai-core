@@ -10,11 +10,11 @@ A general-purpose local assistant for a 16 GB Windows mini-PC. The goal is to ha
 
 ## First experiment
 
-Install [Ollama for Windows](https://docs.ollama.com/windows) and Python 3.10 or later. Run these commands from the repository root in PowerShell. Pulling a model downloads weights. The test only sends synthetic prompts to localhost and requires no API key.
+Install [Ollama for Windows](https://docs.ollama.com/windows) and Python 3.12 or later (3.12 is the project baseline). Run these commands from the repository root in PowerShell. Pulling a model downloads weights. The test only sends synthetic prompts to localhost and requires no API key.
 
 ```powershell
 ollama pull qwen3.5:2b
-python smoke.py qwen3.5:2b --repeats 3
+py -3.12 smoke.py qwen3.5:2b --repeats 3
 ollama stop qwen3.5:2b
 ```
 
