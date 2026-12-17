@@ -1,4 +1,4 @@
-"""Synthetic Ollama smoke test. Python 3.10+, no external packages."""
+"""Synthetic Ollama smoke test. Python 3.12+, no external packages."""
 import argparse
 import json
 import time
