@@ -1,0 +1,21 @@
+# Keep runtime state and private inputs out of version control
+.env*
+*.pem
+*.key
+*.sqlite*
+*.db
+*.log
+*.gguf
+*.safetensors
+*.pdf
+*.docx
+*.har
+*.jsonl
+private/
+data/
+profiles/
+models/
+results/
+sessions/
+.venv/
+__pycache__/
