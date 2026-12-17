@@ -2,6 +2,10 @@
 
 Research snapshot, 17 December 2026. This is a source review, not a local performance test. Follow upstream links for installation and license terms. Keep integrations behind APIs and review each package and model license before redistribution.
 
+## Scope
+
+Only the [16 GB shortlist](BMAX.md) counts as comparable hardware. The table below is a wider catalog of components and excluded alternatives. It is not a list of systems verified on a 16 GB PC.
+
 ## Decision
 
 Try an existing assistant first. Use native Ollama as the common model service and try Open WebUI as an optional front end. Keep the existing automation executor. Only build missing adapters, evidence checks and evaluation cases. If an existing tool meets a requirement, remove the corresponding implementation task.
@@ -11,9 +15,9 @@ Try an existing assistant first. Use native Ollama as the common model service a
 | [Ollama](https://docs.ollama.com/windows) | Native model server and [JSON schema output](https://docs.ollama.com/capabilities/structured-outputs) | First trial. One model loaded at a time. |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | GGUF inference, server and hardware backends | Compare if Ollama is slow or GPU offload is unclear. Use the same weights and context. |
 | [LocalAI](https://github.com/mudler/LocalAI) | Self-hosted inference, agents and tools | Strong alternative if one service can replace several. Test separately. |
-| [Open WebUI](https://github.com/open-webui/open-webui) | Chat interface for local endpoints and retrieval | First optional UI. Keep branding, disable unreviewed tools and measure idle RAM. |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Chat interface for local endpoints and retrieval | Optional UI only after the memory gate. Keep branding, disable unreviewed tools and measure idle RAM. |
 | [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Desktop document chat and workspaces | Try instead of Open WebUI for a document-first workflow. |
-| [Jan](https://github.com/janhq/jan) | Desktop chat and local inference | Simplest alternative for interactive use. Check unattended operation before adoption. |
+| [Jan](https://github.com/janhq/jan) | Desktop chat and local inference | Outside the initial hardware shortlist. Check unattended operation before adoption. |
 | [GPT4All](https://github.com/nomic-ai/gpt4all) | Desktop chat and local documents | Alternative for a single user who only wants document Q&A. |
 | [Khoj](https://github.com/khoj-ai/khoj) | Personal knowledge, search and scheduled agents | Closest assistant-level alternative. Test offline answers and resource use before adding custom memory. |
 | [n8n starter kit](https://github.com/n8n-io/self-hosted-ai-starter-kit) | Workflows, Ollama, Qdrant and PostgreSQL | Reuse workflow patterns. Avoid running the full stack alongside the browser until memory is measured. |
