@@ -2,7 +2,7 @@
 
 A general-purpose local assistant for a 16 GB Windows mini-PC. The goal is to handle routine reasoning privately while an existing browser automation service keeps running. The first client is job matching. Other clients can use the same local service for documents, planning, coding and multilingual assistance.
 
-**Status:** [BMAX measurements](TRIAL.md) and [offline document search, multilingual extraction and batch recovery](OFFLINE.md). No production integration. All tested models failed the injection case.
+**Parked as of 18 December 2026.** The job application trial found no measurable advantage over existing automation. The 4B model hit resource limits. No production integration is planned. See the [final decision and results](DECISION.md), [hardware benchmarks](TRIAL.md) and [offline reproduction guide](OFFLINE.md).
 
 - [16 GB shortlist and exclusions](BMAX.md)
 - [Implementation plan, architecture and acceptance tests](PLAN.md)

@@ -4,7 +4,7 @@ The host owns the database, allowed sources and job IDs. Use one private directo
 
 ## Setup
 
-On the BMAX checkout the environment and verified weights are present. On another Windows x64 machine with Python 3.12 and Edge, run the following once. Package installation and model download require network access. The search process reads local files only.
+The experiment is parked. To reproduce it on Windows x64 with Python 3.12 and Edge, run the following once. Package installation and model download require network access. The search process reads local files only.
 
 ```powershell
 py -3.12 -m venv .venv
