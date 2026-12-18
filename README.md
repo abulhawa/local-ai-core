@@ -2,7 +2,7 @@
 
 A general-purpose local assistant for a 16 GB Windows mini-PC. The goal is to handle routine reasoning privately while an existing browser automation service keeps running. The first client is job matching. Other clients can use the same local service for documents, planning, coding and multilingual assistance.
 
-**Status:** design and synthetic smoke test. No production integration or measured hardware results yet.
+**Status:** [BMAX measurements](TRIAL.md) and [offline document search, multilingual extraction and batch recovery](OFFLINE.md). No production integration. All tested models failed the injection case.
 
 - [16 GB shortlist and exclusions](BMAX.md)
 - [Implementation plan, architecture and acceptance tests](PLAN.md)
@@ -10,7 +10,7 @@ A general-purpose local assistant for a 16 GB Windows mini-PC. The goal is to ha
 
 ## First experiment
 
-Install [Ollama for Windows](https://docs.ollama.com/windows) and Python 3.12 or later (3.12 is the project baseline). Run these commands from the repository root in PowerShell. Pulling a model downloads weights. The test only sends synthetic prompts to localhost and requires no API key.
+For the tested BMAX configuration see [the trial guide](TRIAL.md). For a separate new installation, install [Ollama for Windows](https://docs.ollama.com/windows) and Python 3.12 or later (3.12 is the project baseline). Run these commands from the repository root in PowerShell. Pulling a model downloads weights. The test only sends synthetic prompts to localhost and requires no API key.
 
 ```powershell
 ollama pull qwen3.5:2b
@@ -27,3 +27,13 @@ For comparison, substitute `qwen3.5:0.8b` or, after checking memory, `qwen3.5:4b
 Applications call the local model service through small task-specific adapters. Deterministic checks validate evidence and permissions before any action. The existing executor owns external actions and records outcomes. Local storage holds approved facts and history. No cloud provider, extra scheduler or second computer is required for the initial test.
 
 This project links to upstream software and does not bundle model weights. No project license has been selected yet.
+
+## Local evidence batches
+
+Use one private SQLite file per client outside the checkout. Trusted host code calls evidence.Memory(path).remember(source, body, expires) with optional Unix expiry, then closes the store. A repeated source replaces the text. Use forget(source) for deletion. The host chooses the database and allowed IDs. Never accept these from model output.
+
+```powershell
+'{"task":"search","text":"Berlin"}' | py -3.12 core.py C:\private\example.sqlite --allow handbook
+```
+
+The example requires a populated database. Each JSON line returns matching source excerpts, abstention or a blocked status. Treat excerpts as untrusted. Language extraction uses narrow, full-text rules and abstains on unsupported text. No scheduler or external actions are enabled.

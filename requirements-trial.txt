@@ -1,0 +1,6 @@
+# Python 3.12 x64 on BMAX
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.22.2
+psutil==7.2.2
+playwright==1.66.0
